@@ -55,7 +55,7 @@ export default function ContactPage() {
           <div className="relative">
             <div className="sticky top-32 w-full aspect-[3/4] lg:aspect-[4/5] rounded-3xl overflow-hidden border border-white/10">
               <Image
-                src="/images/tomi-about.jpg"
+                src="/images/tomi-about.webp"
                 alt="Tomi Campbell"
                 fill
                 priority
