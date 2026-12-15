@@ -20,24 +20,29 @@ export default function ContactPage() {
       year: "Oct 2026 - Dec 2026"
     },
     {
-      role: "Senior UI/UX Designer | UX Consultant (Gen AI) | Founder",
+      role: "Senior Product Designer",
       company: "Freelance",
-      year: "2024 - Present"
+      year: "Dec 2024 - Present"
     },
     {
-      role: "Creative Lead (UX/UI)",
+      role: "Senior Product Designer",
       company: "Superside",
-      year: "2023 - 2024"
+      year: "Nov 2023 - Dec 2024"
     },
     {
-      role: "UI/UX Product Design Team Lead & Stage 3 Design Tutor",
+      role: "Senior Product Designer & Mentor",
       company: "CVSpan",
-      year: "2022 - 2023"
+      year: "Sep 2022 - Oct 2023"
     },
     {
-      role: "UI/UX Designer",
+      role: "Product Designer",
+      company: "CVSpan",
+      year: "May 2022 - Aug 2022"
+    },
+    {
+      role: "Product Designer",
       company: "Freelance",
-      year: "2019 - 2022"
+      year: "Oct 2019 - Apr 2022"
     }
   ];
 
@@ -82,7 +87,7 @@ export default function ContactPage() {
 
               <div className="space-y-6 text-white/70 text-lg leading-relaxed font-light">
                 <p>
-                  Hi, I'm Tomi, a Senior UI/UX designer and consultant obsessed with one thing: making technology feel effortless for the people who use it.
+                  Hi, I'm Tomi, a Senior Product Designer obsessed with one thing: making technology feel effortless for the people who use it.
                 </p>
                 <p>
                   UX isn't just what I do, it's how I think. I'm endlessly fascinated by the gap between how products work and how people actually experience them, and I've made it my mission to close that gap. With a strong foundation in user experience design and no-code front-end development using AI, I craft responsive websites and mobile applications that don't just look great, but feel intuitive at every touchpoint.

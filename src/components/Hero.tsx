@@ -204,7 +204,7 @@ export default function Hero() {
           {/* Portrait Image */}
           <Image
             src="/images/new-hero-portfolio.png"
-            alt="Tomi Campbell — Senior Product Experience Designer"
+            alt="Tomi Campbell — Senior Product Designer"
             fill
             priority
             sizes="(max-width: 768px) 100vw, 1400px"
@@ -217,7 +217,7 @@ export default function Hero() {
           ---------------------------------------------------- */}
           {/* Top-Left: Role Description */}
           <div className="md:hidden absolute top-5 left-5 sm:top-7 sm:left-7 z-20 text-neutral-900 font-sans font-medium text-xs sm:text-sm leading-snug select-none">
-            Senior Product<br />Experience Designer
+            Senior<br />Product Designer
           </div>
 
           {/* Bottom-Left: Stacked Outlined Name ("Campbell" spans the card width) */}
@@ -248,10 +248,10 @@ export default function Hero() {
               {/* Bottom-Right: Role Description, right edge aligned with the final "l" */}
               <p
                 ref={roleRef}
-                aria-label="Senior Product Experience Designer"
+                aria-label="Senior Product Designer"
                 className="-mt-[0.6cqw] text-right text-[#1A1A1A] font-sans font-medium text-[1.15cqw] tracking-normal whitespace-nowrap"
               >
-                <WaveLetters text="Senior Product Experience Designer" />
+                <WaveLetters text="Senior Product Designer" />
               </p>
             </div>
           </div>

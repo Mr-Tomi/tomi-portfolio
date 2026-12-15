@@ -125,7 +125,7 @@ export const projects: Project[] = [
   {
     id: "frcn",
     slug: "frcn",
-    title: "Radio Nigeria",
+    title: "FRCN Radio Nigeria",
     category: "PUBLIC MEDIA · MOBILE",
     coverImage: "/images/frcn/thumbnail.png",
     heroImage: "/images/frcn/img-1.png",
@@ -227,7 +227,7 @@ export const projects: Project[] = [
     id: "swift-rota",
     slug: "swift-rota",
     title: "Swift Rota",
-    category: "HEALTHCARE · WEB PLATFORM",
+    category: "HEALTHCARE · WEB",
     coverImage: "/images/swift-rota/thumbnail.png",
     heroImage: "/images/swift-rota/img-1.png",
     overview: "Designing a healthcare shift scheduling platform that replaced a spreadsheet, won the client's confidence, and still lost the contract.",

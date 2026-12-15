@@ -15,8 +15,8 @@ const notoSerifDisplay = Noto_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Tomi Campbell | Expert UI/UX Designer",
-  description: "Senior UI/UX Designer & Creative Lead shaping intuitive, human-centered AI experiences.",
+  title: "Tomi Campbell | Senior Product Designer",
+  description: "Senior product designer who owns problems end to end, across fintech, public media and healthcare scheduling. Case studies with the research, the trade-offs and a project that did not ship.",
 };
 
 import Link from "next/link";
