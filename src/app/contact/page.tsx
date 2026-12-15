@@ -15,6 +15,11 @@ export default function ContactPage() {
 
   const experiences = [
     {
+      role: "AI Trainer, Creative UI/UX Design",
+      company: "Mercor",
+      year: "Oct 2026 - Dec 2026"
+    },
+    {
       role: "Senior UI/UX Designer | UX Consultant (Gen AI) | Founder",
       company: "Freelance",
       year: "2024 - Present"
