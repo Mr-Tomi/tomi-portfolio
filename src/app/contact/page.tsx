@@ -25,7 +25,7 @@ export default function ContactPage() {
       year: "Dec 2024 - Present"
     },
     {
-      role: "Senior Product Designer",
+      role: "Senior Product Designer / Creative Lead UX/UI",
       company: "Superside",
       year: "Nov 2023 - Dec 2024"
     },
