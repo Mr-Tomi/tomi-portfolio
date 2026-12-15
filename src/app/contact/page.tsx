@@ -54,9 +54,8 @@ export default function ContactPage() {
           {/* Left Column - Sticky Image */}
           <div className="relative">
             <div className="sticky top-32 w-full aspect-[3/4] lg:aspect-[4/5] rounded-3xl overflow-hidden border border-white/10">
-              {/* Note: The user should place their uploaded portrait at public/images/profile.jpg */}
               <Image
-                src="/images/tomi-tech-dp.jpg"
+                src="/images/tomi-about.jpg"
                 alt="Tomi Campbell"
                 fill
                 priority
