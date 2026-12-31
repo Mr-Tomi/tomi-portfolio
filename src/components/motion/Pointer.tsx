@@ -23,7 +23,7 @@ function useFinePointer() {
   return ok;
 }
 
-export function Tilt({ children, className, max = 4 }: { children: ReactNode; className?: string; max?: number }) {
+export function Tilt({ children, className, max = 4, radius = "1rem" }: { children: ReactNode; className?: string; max?: number; radius?: string }) {
   const ok = useFinePointer();
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
@@ -60,8 +60,8 @@ export function Tilt({ children, className, max = 4 }: { children: ReactNode; cl
         {children}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
-          style={{ background: glow, opacity: hover ? 1 : 0 }}
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{ background: glow, opacity: hover ? 1 : 0, borderRadius: radius }}
         />
       </motion.div>
     </div>

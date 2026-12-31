@@ -158,11 +158,11 @@ export function Drift({
 }
 
 /** A hero image that settles from slightly zoomed in to normal as you scroll past it. */
-export function ScrollZoom({ children, className }: { children: ReactNode; className?: string }) {
+export function ScrollZoom({ children, className, max = 1.14 }: { children: ReactNode; className?: string; max?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.14, 1, 1.04]);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [max, 1, 1 + (max - 1) / 3]);
   return (
     <div ref={ref} className={`relative overflow-hidden ${className ?? ""}`}>
       <motion.div className="absolute inset-0" style={reduce ? undefined : { scale }}>

@@ -13,6 +13,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Rise, SlideIn, WordsRise, EASE_OUT } from "@/components/motion/Reveal";
 import Rings, { Dots } from "@/components/motion/Rings";
+import { Tilt } from "@/components/motion/Pointer";
 
 const PLUM = "#42162b";
 
@@ -329,7 +330,9 @@ export default function VeylaCaseStudy() {
                     transition={{ duration: 0.55, ease: EASE_OUT }}
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    <Phone screen={chapters[active].screen} alt={chapters[active].alt} priority={active === 0} />
+                    <Tilt max={7} radius="2.6rem">
+                      <Phone screen={chapters[active].screen} alt={chapters[active].alt} priority={active === 0} />
+                    </Tilt>
                   </motion.div>
                 </AnimatePresence>
               </div>

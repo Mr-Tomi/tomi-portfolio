@@ -10,6 +10,7 @@ import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } fr
 import { useRef, useState, type ReactNode } from "react";
 import { Rise, SlideIn, WordsRise, EASE_OUT, useIsPhone } from "@/components/motion/Reveal";
 import CarisFindings from "@/components/CarisFindings";
+import { Tilt } from "@/components/motion/Pointer";
 
 function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
@@ -46,7 +47,7 @@ function CarisPhone({ f, alt }: { f: string; alt: string }) {
   return (
     <div className="relative w-full rounded-[2rem] bg-[#0e100e] p-[6px] ring-1 ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
       <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[1.65rem]" style={{ aspectRatio: "500 / 992" }}>
-        <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 220px, 45vw" className="object-cover" />
+        <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 180px, 40vw" className="object-cover" />
       </div>
     </div>
   );
@@ -55,14 +56,15 @@ function CarisPhone({ f, alt }: { f: string; alt: string }) {
 function ScreenRow() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const a = useTransform(scrollYProgress, [0, 1], [24, -24]);
-  const b = useTransform(scrollYProgress, [0, 1], [-12, 12]);
   const phone = useIsPhone();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const a = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const b = useTransform(scrollYProgress, [0, 1], [-10, 10]);
   return (
-    <div ref={ref} className="relative my-6 md:py-8">
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2/3 bg-[#39ff14]/10 blur-3xl rounded-full" aria-hidden="true" />
-      <div className="relative grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
+    <div ref={ref} className="relative my-6 md:py-6">
+      <div className="absolute inset-x-[15%] top-1/2 -translate-y-1/2 h-1/2 bg-[#39ff14]/10 blur-3xl rounded-full" aria-hidden="true" />
+      {/* Centred, with room on every side; on phones two to a row, then the last one centred */}
+      <div className="relative mx-auto max-w-[880px] px-4 sm:px-8 md:px-0 flex flex-wrap justify-center gap-5 md:gap-6">
         {screens.map((s, i) => (
           <motion.div
             key={s.f}
@@ -70,10 +72,17 @@ function ScreenRow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.8, delay: i * 0.08, ease: EASE_OUT }}
-            className={i === 4 ? "col-span-2 md:col-span-1 w-1/2 md:w-auto mx-auto md:mx-0" : ""}
+            className="w-[40%] max-w-[180px] md:w-[150px] lg:w-[160px]"
           >
             <motion.div style={reduce || phone ? undefined : { y: i % 2 ? b : a }}>
-              <CarisPhone f={s.f} alt={s.alt} />
+              <Tilt max={8} radius="2rem">
+                <motion.div
+                  whileHover={phone || reduce ? undefined : { y: -10, scale: 1.04 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                >
+                  <CarisPhone f={s.f} alt={s.alt} />
+                </motion.div>
+              </Tilt>
             </motion.div>
           </motion.div>
         ))}

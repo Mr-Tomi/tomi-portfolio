@@ -245,7 +245,7 @@ export const projects: Project[] = [
     tagline: "A maintenance record for every car.",
     category: "PERSONAL PROJECT · AUTOMOTIVE · MOBILE",
     coverImage: "/images/caris/cover.webp",
-    heroImage: "/images/caris/cover.webp",
+    heroImage: "/images/caris/hero.webp",
     overview: "A Nigerian car owner can’t prove what’s been done to their car, so every buyer assumes the worst and prices for it. CARIS lets the mechanic log each job against the car. I researched it, designed it and prototyped it with Claude Code, then paused it.",
     descriptions: [],
     projectType: "Personal project · Mobile",

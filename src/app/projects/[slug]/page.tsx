@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
 
         {/* Hero Image */}
-        <ScrollZoom className="w-full rounded-2xl aspect-[16/9] mb-24 border border-white/10">
+        <ScrollZoom className="w-full rounded-2xl aspect-[16/9] mb-24 border border-white/10" max={project.group === "personal" ? 1.03 : 1.14}>
           <Image
             src={project.heroImage || project.coverImage}
             alt={project.title}
