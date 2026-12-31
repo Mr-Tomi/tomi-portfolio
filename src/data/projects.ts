@@ -231,7 +231,7 @@ export const projects: Project[] = [
     tagline: "Answers first. Faces later.",
     category: "PERSONAL PROJECT · DATING · MOBILE + WEB",
     coverImage: "/images/veyla/cover.webp",
-    heroImage: "/images/veyla/site-desktop.webp",
+    heroImage: "/images/veyla/hero.webp",
     overview: "Veyla is a dating app for people who want marriage or something long-term. You answer questions and play short games with a match before you ever see their face. I'm the founder and the only designer, and I direct the build with Claude Code.",
     descriptions: [],
     projectType: "Personal project · iOS, Android, web",

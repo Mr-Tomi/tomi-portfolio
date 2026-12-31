@@ -149,7 +149,7 @@ function Phone({ screen, alt, priority = false }: { screen: string; alt: string;
   return (
     <div className="relative w-full rounded-[2.6rem] bg-[#1b0b13] p-[9px] shadow-[0_30px_80px_rgba(66,22,43,0.55)] ring-1 ring-white/10">
       <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[2.1rem]" style={{ aspectRatio: "780 / 1688" }}>
-        <Image src={`/images/veyla/${screen}.webp`} alt={alt} fill sizes="320px" priority={priority} className="object-cover" />
+        <Image quality={90} src={`/images/veyla/${screen}.webp`} alt={alt} fill sizes="320px" priority={priority} className="object-cover" />
       </div>
     </div>
   );
@@ -349,25 +349,21 @@ export default function VeylaCaseStudy() {
       </section>
 
       {/* ---------------- Decisions ---------------- */}
-      <Section n="04" title="Decisions I'd defend">
+      <Section n="04" title="Decisions">
         <div className="space-y-5">
           <Decision i={0} title="Six questions before an account">
             Part one of onboarding comes before sign-up, and the sign-up button says &quot;Save your answers&quot;. The
             first thing anyone does in Veyla is the thing Veyla is about. The form can wait.
           </Decision>
           <Decision i={1} title="An honesty screen up front">
-            Before the first question, one screen says plainly that lying on Veyla gets you banned for three years.
+            Before the first question, one screen says plainly that lying on Veyla gets you banned for two years.
             Better to say it on day one than in a ban email.
           </Decision>
-          <Decision i={2} title="Veyla asks before the phone does">
-            The notification ask is Veyla&apos;s own screen first. Only &quot;Yes&quot; brings up the phone&apos;s
-            prompt, because a phone usually lets an app ask once. &quot;Not now&quot; leaves the door open in settings.
-          </Decision>
-          <Decision i={3} title="Private until it matters">
+          <Decision i={2} title="Private until it matters">
             On sex before marriage, a match only sees whether your answers line up. Your exact answer shows once you&apos;re
             both in chat.
           </Decision>
-          <Decision i={4} title="Church, not just faith">
+          <Decision i={3} title="Church, not just faith">
             Christians pick a denomination, then a church where that matters. Catholic, Anglican and the other
             one-body churches are a single entry, so every Catholic matches every other Catholic. Pentecostal and
             independent churches get a searchable list of about 70, Nigeria first, with a box for anything missing.
@@ -376,22 +372,8 @@ export default function VeylaCaseStudy() {
         </div>
       </Section>
 
-      {/* ---------------- Motion ---------------- */}
-      <Section n="05" title="Motion with a job">
-        <P>
-          Veyla is mostly words, so motion gets one job: pull your eye to the next thing to read. Nothing bounces for
-          fun.
-        </P>
-        <P>
-          Content rises 10 pixels over 300 milliseconds. Lists stagger 45 milliseconds apart and stop counting after
-          six items, so a cascade never drags. Anything leaving takes about half the time it took to arrive. With Reduce
-          Motion on, every screen simply appears settled.
-        </P>
-        <P>The scroll motion on this page is the same idea, carried over to my portfolio.</P>
-      </Section>
-
       {/* ---------------- Website ---------------- */}
-      <Section n="06" title="The website">
+      <Section n="05" title="The website">
         <P>
           <a href="https://meetveyla.com" target="_blank" rel="noreferrer" className="text-[#FF6B00] hover:underline">
             meetveyla.com
@@ -402,7 +384,7 @@ export default function VeylaCaseStudy() {
         </P>
         <SlideIn from="left" phoneFrom="left">
           <div className="rounded-3xl overflow-hidden border border-white/10 my-4">
-            <Image src="/images/veyla/site-desktop.webp" alt="meetveyla.com on a laptop" width={1440} height={900} sizes="(min-width: 1280px) 704px, 100vw" className="w-full h-auto" />
+            <Image quality={90} src="/images/veyla/site-desktop.webp" alt="meetveyla.com on a laptop" width={1440} height={900} sizes="(min-width: 1280px) 704px, 100vw" className="w-full h-auto" />
           </div>
         </SlideIn>
         <P>
@@ -412,12 +394,12 @@ export default function VeylaCaseStudy() {
         <div className="grid grid-cols-2 gap-4 md:gap-6 my-4">
           <SlideIn from="left" phoneFrom="left">
             <div className="rounded-[1.6rem] overflow-hidden border border-white/10">
-              <Image src="/images/veyla/site-phone-hero.webp" alt="meetveyla.com hero on a phone" width={780} height={1688} sizes="(min-width: 768px) 340px, 50vw" className="w-full h-auto" />
+              <Image quality={90} src="/images/veyla/site-phone-hero.webp" alt="meetveyla.com hero on a phone" width={780} height={1688} sizes="(min-width: 768px) 340px, 50vw" className="w-full h-auto" />
             </div>
           </SlideIn>
           <SlideIn from="right" phoneFrom="right" delay={0.1}>
             <div className="rounded-[1.6rem] overflow-hidden border border-white/10">
-              <Image src="/images/veyla/site-phone-strip.webp" alt="meetveyla.com founding offer strip on a phone" width={780} height={1688} sizes="(min-width: 768px) 340px, 50vw" className="w-full h-auto" />
+              <Image quality={90} src="/images/veyla/site-phone-strip.webp" alt="meetveyla.com founding offer strip on a phone" width={780} height={1688} sizes="(min-width: 768px) 340px, 50vw" className="w-full h-auto" />
             </div>
           </SlideIn>
         </div>
@@ -429,7 +411,7 @@ export default function VeylaCaseStudy() {
       </Section>
 
       {/* ---------------- Changes ---------------- */}
-      <Section n="07" title="What changed along the way">
+      <Section n="06" title="What changed along the way">
         <ul className="space-y-4">
           {[
             "The founding offer started at 100 lifetime spots. I cut it to 50.",
@@ -451,7 +433,7 @@ export default function VeylaCaseStudy() {
       </Section>
 
       {/* ---------------- Status ---------------- */}
-      <Section n="08" title="Where it stands">
+      <Section n="07" title="Where it stands">
         <P>
           Veyla isn&apos;t in the app stores yet. The website and waitlist are live, the app runs as a test build, and
           the server side for real matching is still being built. The people in these screenshots are sample profiles.

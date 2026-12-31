@@ -75,6 +75,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             alt={project.title}
             fill
             priority
+            quality={project.group === "personal" ? 90 : undefined}
             sizes="(min-width: 1280px) 1088px, 100vw"
             className="object-cover"
           />

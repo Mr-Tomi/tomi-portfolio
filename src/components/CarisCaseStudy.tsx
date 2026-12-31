@@ -47,7 +47,7 @@ function CarisPhone({ f, alt }: { f: string; alt: string }) {
   return (
     <div className="relative w-full rounded-[2rem] bg-[#0e100e] p-[6px] ring-1 ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
       <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[1.65rem]" style={{ aspectRatio: "500 / 992" }}>
-        <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 1280px) 220px, (min-width: 768px) 18vw, 45vw" className="object-cover" />
+        <Image quality={90} src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 1280px) 220px, (min-width: 768px) 18vw, 45vw" className="object-cover" />
       </div>
     </div>
   );
@@ -327,7 +327,7 @@ export default function CarisCaseStudy() {
             className="group mt-4 flex items-center gap-5 rounded-2xl border border-white/10 bg-[#42162b]/60 hover:bg-[#42162b] p-4 md:p-5 transition-colors"
           >
             <span className="relative shrink-0 w-24 md:w-32 aspect-[4/3] rounded-xl overflow-hidden">
-              <Image src="/images/veyla/cover.webp" alt="" fill sizes="128px" className="object-cover" />
+              <Image quality={90} src="/images/veyla/cover.webp" alt="" fill sizes="128px" className="object-cover" />
             </span>
             <span>
               <span className="block text-xs tracking-widest uppercase text-[#f3e1df]/70 mb-1">What I built next</span>
