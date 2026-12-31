@@ -414,7 +414,7 @@ export default function VeylaCaseStudy() {
       <Section n="06" title="What changed along the way">
         <ul className="space-y-4">
           {[
-            "The founding offer started at 100 lifetime spots. I cut it to 50.",
+            "The founding offer started at 100 lifetime spots. I cut it to 50, because every lifetime spot is someone who never pays again.",
             "The offer first sat as a line in the hero. It made the first screen feel cluttered, so it became a slow ticker under the hero with a round “First 50” sticker.",
             "My first spec held the notification ask back until a good moment, like a first connection. I moved it into onboarding, right after people save their answers, so Veyla can nudge anyone who stops halfway through signing up.",
           ].map((t, i) => (
