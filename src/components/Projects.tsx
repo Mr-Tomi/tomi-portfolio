@@ -59,7 +59,7 @@ export default function Projects() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="max-w-sm mt-6 md:mt-2 text-white/70 text-lg leading-relaxed font-light"
           >
-            Two products I own end to end, from research to code, with Claude Code as my build partner. Veyla is a dating app for people who want marriage or something long-term. CARIS gives Nigerian car owners a record of what was done to their car.
+            Two products I own end to end, from research to code, with Claude Code as my build partner.
           </motion.div>
         </div>
 
