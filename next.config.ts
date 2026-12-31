@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   images: {
     // Serve AVIF where supported, WebP otherwise; both far smaller than the source PNGs
     formats: ["image/avif", "image/webp"],
+    // 90 for the personal-project covers, which carry small app text
+    qualities: [75, 90],
   },
 };
 

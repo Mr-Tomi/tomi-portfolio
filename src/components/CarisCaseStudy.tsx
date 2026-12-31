@@ -47,7 +47,7 @@ function CarisPhone({ f, alt }: { f: string; alt: string }) {
   return (
     <div className="relative w-full rounded-[2rem] bg-[#0e100e] p-[6px] ring-1 ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
       <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[1.65rem]" style={{ aspectRatio: "500 / 992" }}>
-        <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 180px, 40vw" className="object-cover" />
+        <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 1280px) 220px, (min-width: 768px) 18vw, 45vw" className="object-cover" />
       </div>
     </div>
   );
@@ -64,7 +64,7 @@ function ScreenRow() {
     <div ref={ref} className="relative my-6 md:py-6">
       <div className="absolute inset-x-[15%] top-1/2 -translate-y-1/2 h-1/2 bg-[#39ff14]/10 blur-3xl rounded-full" aria-hidden="true" />
       {/* Centred, with room on every side; on phones two to a row, then the last one centred */}
-      <div className="relative mx-auto max-w-[900px] px-4 sm:px-8 md:px-0 flex flex-wrap md:flex-nowrap justify-center gap-5 md:gap-5">
+      <div className="relative mx-auto max-w-[520px] md:max-w-none px-4 sm:px-8 md:px-0 flex flex-wrap justify-center gap-5 md:grid md:grid-cols-5 md:gap-6 lg:gap-8">
         {screens.map((s, i) => (
           <motion.div
             key={s.f}
@@ -72,7 +72,7 @@ function ScreenRow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.8, delay: i * 0.08, ease: EASE_OUT }}
-            className="w-[40%] max-w-[180px] md:w-[130px] lg:w-[150px] shrink-0"
+            className="w-[44%] md:w-auto"
           >
             <motion.div style={reduce || phone ? undefined : { y: i % 2 ? b : a }}>
               <Tilt max={8} radius="2rem">

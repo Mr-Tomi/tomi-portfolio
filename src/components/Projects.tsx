@@ -128,6 +128,7 @@ function ProjectCard({
           alt={project.title}
           fill
           sizes={sizes}
+          quality={project.group === "personal" ? 90 : undefined}
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </Drift>
