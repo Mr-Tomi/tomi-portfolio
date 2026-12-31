@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Rise, SlideIn, WordsRise, Drift, useIsPhone } from "@/components/motion/Reveal";
+import { Rise, SlideIn, WordsRise, Drift } from "@/components/motion/Reveal";
 import Rings, { Dots } from "@/components/motion/Rings";
 import { Tilt } from "@/components/motion/Pointer";
 import Image from "next/image";
@@ -67,7 +67,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {projects.filter(p => p.group === "personal").map((project, idx) => (
             <SlideIn key={project.id} from={idx % 2 ? "right" : "left"} phoneFrom={idx % 2 ? "right" : "left"} delay={(idx % 2) * 0.12}>
-              <ProjectCard project={project} alwaysShowLabel sizes="(min-width: 1400px) 650px, (min-width: 768px) 50vw, 100vw" />
+              <ProjectCard project={project} sizes="(min-width: 1400px) 650px, (min-width: 768px) 50vw, 100vw" />
             </SlideIn>
           ))}
         </div>
@@ -117,12 +117,12 @@ function ProjectCard({
   alwaysShowLabel?: boolean;
   sizes: string;
 }) {
-  const phone = useIsPhone();
-  const showLabel = alwaysShowLabel || phone;
+  // Same as the original cards: the label only shows on hover, so phones see the image alone.
+  const showLabel = alwaysShowLabel;
   return (
     <Tilt>
     <Link href={`/projects/${project.slug}`} className="block group relative rounded-2xl overflow-hidden cursor-pointer border border-white/10 backdrop-blur-sm bg-white/5">
-      <Drift className={`w-full ${wide ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]"}`} amount={5}>
+      <Drift className={`w-full ${wide ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]"}`} amount={project.group === "personal" ? 1.5 : 5}>
         <Image
           src={project.coverImage}
           alt={project.title}
@@ -139,7 +139,6 @@ function ProjectCard({
           </p>
           <h4 className="text-xl md:text-2xl font-bold text-white drop-shadow-md">
             {project.title}
-            {project.tagline ? <span className="font-normal text-white/70">{"  "}{project.tagline}</span> : null}
           </h4>
         </div>
       </div>

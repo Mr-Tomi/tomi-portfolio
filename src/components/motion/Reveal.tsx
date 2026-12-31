@@ -148,8 +148,8 @@ export function Drift({
   return (
     <div ref={ref} className={`relative overflow-hidden ${className ?? ""}`}>
       <motion.div
-        className="absolute inset-[-8%]"
-        style={reduce ? undefined : { y }}
+        className="absolute"
+        style={reduce ? { inset: `-${amount + 1}%` } : { inset: `-${amount + 1}%`, y }}
       >
         {children}
       </motion.div>

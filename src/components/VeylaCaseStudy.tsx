@@ -147,7 +147,7 @@ const chapters: Chapter[] = [
 function Phone({ screen, alt, priority = false }: { screen: string; alt: string; priority?: boolean }) {
   return (
     <div className="relative w-full rounded-[2.6rem] bg-[#1b0b13] p-[9px] shadow-[0_30px_80px_rgba(66,22,43,0.55)] ring-1 ring-white/10">
-      <div className="relative w-full overflow-hidden rounded-[2.1rem]" style={{ aspectRatio: "780 / 1688" }}>
+      <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[2.1rem]" style={{ aspectRatio: "780 / 1688" }}>
         <Image src={`/images/veyla/${screen}.webp`} alt={alt} fill sizes="320px" priority={priority} className="object-cover" />
       </div>
     </div>

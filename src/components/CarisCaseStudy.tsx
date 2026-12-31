@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, type ReactNode } from "react";
-import { Rise, SlideIn, WordsRise, EASE_OUT } from "@/components/motion/Reveal";
+import { Rise, SlideIn, WordsRise, EASE_OUT, useIsPhone } from "@/components/motion/Reveal";
 import CarisFindings from "@/components/CarisFindings";
 
 function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
@@ -45,7 +45,7 @@ const screens = [
 function CarisPhone({ f, alt }: { f: string; alt: string }) {
   return (
     <div className="relative w-full rounded-[2rem] bg-[#0e100e] p-[6px] ring-1 ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
-      <div className="relative w-full overflow-hidden rounded-[1.65rem]" style={{ aspectRatio: "500 / 992" }}>
+      <div className="relative w-full overflow-hidden isolate [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(white,black)] rounded-[1.65rem]" style={{ aspectRatio: "500 / 992" }}>
         <Image src={`/images/caris/${f}.webp`} alt={alt} fill sizes="(min-width: 768px) 220px, 45vw" className="object-cover" />
       </div>
     </div>
@@ -56,10 +56,11 @@ function ScreenRow() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const a = useTransform(scrollYProgress, [0, 1], [60, -60]);
-  const b = useTransform(scrollYProgress, [0, 1], [-30, 30]);
+  const a = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const b = useTransform(scrollYProgress, [0, 1], [-12, 12]);
+  const phone = useIsPhone();
   return (
-    <div ref={ref} className="relative my-6">
+    <div ref={ref} className="relative my-6 md:py-8">
       <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-2/3 bg-[#39ff14]/10 blur-3xl rounded-full" aria-hidden="true" />
       <div className="relative grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
         {screens.map((s, i) => (
@@ -71,7 +72,7 @@ function ScreenRow() {
             transition={{ duration: 0.8, delay: i * 0.08, ease: EASE_OUT }}
             className={i === 4 ? "col-span-2 md:col-span-1 w-1/2 md:w-auto mx-auto md:mx-0" : ""}
           >
-            <motion.div style={reduce ? undefined : { y: i % 2 ? b : a }}>
+            <motion.div style={reduce || phone ? undefined : { y: i % 2 ? b : a }}>
               <CarisPhone f={s.f} alt={s.alt} />
             </motion.div>
           </motion.div>
