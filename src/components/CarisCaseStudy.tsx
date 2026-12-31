@@ -64,7 +64,7 @@ function ScreenRow() {
     <div ref={ref} className="relative my-6 md:py-6">
       <div className="absolute inset-x-[15%] top-1/2 -translate-y-1/2 h-1/2 bg-[#39ff14]/10 blur-3xl rounded-full" aria-hidden="true" />
       {/* Centred, with room on every side; on phones two to a row, then the last one centred */}
-      <div className="relative mx-auto max-w-[880px] px-4 sm:px-8 md:px-0 flex flex-wrap justify-center gap-5 md:gap-6">
+      <div className="relative mx-auto max-w-[900px] px-4 sm:px-8 md:px-0 flex flex-wrap md:flex-nowrap justify-center gap-5 md:gap-5">
         {screens.map((s, i) => (
           <motion.div
             key={s.f}
@@ -72,7 +72,7 @@ function ScreenRow() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
             transition={{ duration: 0.8, delay: i * 0.08, ease: EASE_OUT }}
-            className="w-[40%] max-w-[180px] md:w-[150px] lg:w-[160px]"
+            className="w-[40%] max-w-[180px] md:w-[130px] lg:w-[150px] shrink-0"
           >
             <motion.div style={reduce || phone ? undefined : { y: i % 2 ? b : a }}>
               <Tilt max={8} radius="2rem">
