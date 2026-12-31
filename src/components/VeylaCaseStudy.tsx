@@ -155,18 +155,6 @@ function Phone({ screen, alt, priority = false }: { screen: string; alt: string;
   );
 }
 
-/** "For Tomi" box: a spot that needs real numbers or a real story before this goes live. */
-function ToFill({ children }: { children: ReactNode }) {
-  return (
-    <Rise distance={16}>
-      <div className="my-8 rounded-2xl border border-dashed border-[#FF6B00]/60 bg-[#FF6B00]/[0.06] px-5 py-4 text-base text-white/80">
-        <span className="block text-[11px] font-semibold tracking-[0.2em] uppercase text-[#FF6B00] mb-1">For Tomi to fill in</span>
-        {children}
-      </div>
-    </Rise>
-  );
-}
-
 function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
     <section className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 py-14 md:py-20 border-t border-white/10">
@@ -255,10 +243,15 @@ export default function VeylaCaseStudy() {
           app. CARIS needed money to change how people look after their cars. Far more people already feel the problem
           Veyla solves, so it fits my budget and it&apos;s easier to market.
         </P>
-        <ToFill>
-          The moment or the pattern that made you start Veyla, in one or two real sentences. A conversation with
-          someone you advised works well here.
-        </ToFill>
+        <P>
+          It started with someone close to me. They had just come out of a long relationship, felt lonely and wanted
+          to try the apps, and I told them not to. Too many options, and no way to tell what anyone is looking for.
+        </P>
+        <P>
+          That conversation was the light bulb. An app where values come first, where kids and faith are out in the
+          open, where dealbreakers are filtered out before anyone says hello, and where you play games to see how
+          someone thinks.
+        </P>
       </Section>
 
       {/* ---------------- Research ---------------- */}
@@ -269,10 +262,14 @@ export default function VeylaCaseStudy() {
           with nothing in them, paywalls on basic filters, and apps that feel empty on day one.
         </P>
         <P>Almost every decision further down answers one of those.</P>
-        <ToFill>
-          Any interviews, polls or waitlist answers you have. The waitlist asks &quot;What&apos;s the one thing that
-          would make you trust a dating app?&quot;, so two or three real answers would fit here.
-        </ToFill>
+        <P>
+          Then I took the idea back to that same person. They said yes, they&apos;d use it, with one worry: what if
+          you get to the face reveal and you&apos;re just not attracted?
+        </P>
+        <P>
+          That question shaped the matching. Veyla keeps physical preferences in view while values lead, using AI.
+          How it does that is the secret sauce, and I&apos;m keeping the recipe to myself.
+        </P>
       </Section>
 
       {/* ---------------- Chapters with the travelling phone ---------------- */}
@@ -459,10 +456,6 @@ export default function VeylaCaseStudy() {
           Veyla isn&apos;t in the app stores yet. The website and waitlist are live, the app runs as a test build, and
           the server side for real matching is still being built. The people in these screenshots are sample profiles.
         </P>
-        <ToFill>
-          Your waitlist count, and anything people have said in the trust question. No numbers go on this page until
-          you give them.
-        </ToFill>
         <P>
           After launch I want to watch three things: how many people finish part one, how many come back for their
           daily questions, and how many connections make it to the photo reveal.
