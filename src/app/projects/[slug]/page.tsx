@@ -1,7 +1,11 @@
 import { projects } from "@/data/projects";
 import { imageSizes } from "@/data/imageSizes";
 import Image from "next/image";
-import LazyVideo from "@/components/LazyVideo";
+import CaseStudyBody from "@/components/CaseStudyBody";
+import VeylaCaseStudy from "@/components/VeylaCaseStudy";
+import CarisCaseStudy from "@/components/CarisCaseStudy";
+import { ReadingProgress, Rise, ScrollZoom, WordsRise } from "@/components/motion/Reveal";
+import Rings, { Dots } from "@/components/motion/Rings";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -27,8 +31,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
   return (
-    <main className="min-h-screen bg-black text-white selection:bg-white/30 pt-24 pb-32">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+    <main className="min-h-screen bg-black text-white selection:bg-white/30 pt-24 pb-32 overflow-x-clip">
+      <ReadingProgress />
+      <div className="relative max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
+        <Rings className="-top-80 -right-96 md:-right-72" size={900} />
+        <Dots className="-inset-x-10 top-0 h-[600px]" />
         {/* Navigation */}
         <Link 
           href="/" 
@@ -43,10 +50,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="text-white/60 tracking-widest uppercase text-sm font-medium mb-4">
             {project.category}
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">
-            {project.title}
-          </h1>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-8 mt-12">
+          <WordsRise as="h1" text={project.title} className="text-5xl md:text-7xl font-bold tracking-tighter mb-8" />
+          <Rise delay={0.2} className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-white/10 pt-8 mt-12">
             <div className="md:col-span-2 text-lg md:text-xl text-white/80 font-light leading-relaxed">
               {project.overview}
             </div>
@@ -60,11 +65,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <p className="font-medium text-lg">{project.role}</p>
               </div>
             </div>
-          </div>
+          </Rise>
         </div>
 
         {/* Hero Image */}
-        <div className="relative w-full rounded-2xl overflow-hidden aspect-[16/9] mb-24 border border-white/10">
+        <ScrollZoom className="w-full rounded-2xl aspect-[16/9] mb-24 border border-white/10">
           <Image
             src={project.heroImage || project.coverImage}
             alt={project.title}
@@ -73,57 +78,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             sizes="(min-width: 1280px) 1088px, 100vw"
             className="object-cover"
           />
-        </div>
+        </ScrollZoom>
 
         {/* Inner Content Section */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-24">
-          <div className="md:col-span-4">
-            <h3 className="text-3xl font-semibold tracking-tight sticky top-24">
-              The Challenge & Process
-            </h3>
-          </div>
-          <div className="md:col-span-8 space-y-8 text-white/70 text-lg leading-relaxed font-light">
-            {project.descriptions.map((desc, index) => {
-              if (desc.startsWith("IMG::")) {
-                const src = desc.replace("IMG::", "");
-                const [w, h] = sizeOf(src);
-                if (src.endsWith(".mp4")) {
-                  // Animated demos ship as looping muted video: a fraction of a GIF's size
-                  return (
-                    <div key={index} className="w-full rounded-3xl overflow-hidden my-12 border border-white/10 bg-white/5" style={{ aspectRatio: `${w} / ${h}` }}>
-                      <LazyVideo src={src} label={`${project.title} detail`} className="block w-full h-full" />
-                    </div>
-                  );
-                }
-                return (
-                  <div key={index} className="w-full rounded-3xl overflow-hidden my-12 border border-white/10 bg-white/5">
-                    <Image
-                      src={src}
-                      alt={`${project.title} detail`}
-                      width={w}
-                      height={h}
-                      sizes="(min-width: 1280px) 704px, (min-width: 768px) 62vw, 100vw"
-                      className="w-full h-auto object-cover"
-                    />
-                  </div>
-                );
-              }
-              if (desc.startsWith("H2::")) {
-                return <h2 key={index} className="text-2xl font-bold text-white mt-16 mb-6">{desc.replace("H2::", "")}</h2>;
-              }
-              if (desc.startsWith("H3::")) {
-                return <h3 key={index} className="text-xl font-semibold text-white/90 mt-10 mb-4">{desc.replace("H3::", "")}</h3>;
-              }
-              if (desc.startsWith("BULLET::")) {
-                return <li key={index} className="ml-6 mb-4 list-disc marker:text-[#FF6B00]" dangerouslySetInnerHTML={{ __html: desc.replace("BULLET::", "") }} />;
-              }
-              if (desc.startsWith("QUOTE::")) {
-                return <blockquote key={index} className="border-l-4 border-[#FF6B00] pl-6 my-10 italic text-white/90 text-xl" dangerouslySetInnerHTML={{ __html: desc.replace("QUOTE::", "") }} />;
-              }
-              return <p key={index} dangerouslySetInnerHTML={{ __html: desc }} className="mb-6" />;
-            })}
-          </div>
-        </div>
+        {project.slug === "veyla" ? (
+          <VeylaCaseStudy />
+        ) : project.slug === "caris" ? (
+          <CarisCaseStudy />
+        ) : (
+          <CaseStudyBody title={project.title} descriptions={project.descriptions} sizes={imageSizes} />
+        )}
 
         {/* Inner High-Res Image */}
         {project.innerImage && (

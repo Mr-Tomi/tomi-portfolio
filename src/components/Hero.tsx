@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Magnetic } from "@/components/motion/Pointer";
 import { useEffect, useRef, type RefObject } from "react";
 
 /* ------------------------------------------------------------------
@@ -97,11 +99,7 @@ function useHoverWave(cardRef: RefObject<HTMLElement | null>, groups: WaveGroup[
 export default function Hero() {
   const cardRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
-  const roleRef = useRef<HTMLParagraphElement>(null);
-  useHoverWave(cardRef, [
-    { ref: nameRef, lift: 0.1, scale: 0.08, reach: 0.55 },
-    { ref: roleRef, lift: 0.45, scale: 0.12, reach: 2.2, tint: [26, 26, 26, 232, 77, 28] },
-  ]);
+  useHoverWave(cardRef, [{ ref: nameRef, lift: 0.1, scale: 0.08, reach: 0.55 }]);
 
   return (
     <section 
@@ -179,6 +177,7 @@ export default function Hero() {
 
           {/* Right Column: CTA Button (larger on mobile) */}
           <div className="pt-2 md:pt-0">
+            <Magnetic>
             <a
               href="mailto:campbelltomike@gmail.com?subject=Let's%20Talk%20%E2%80%94%20Project%20Inquiry"
               className="group inline-flex items-center gap-4 sm:gap-4.5 px-7 sm:px-8 py-3.5 sm:py-4 md:px-7 md:py-3.5 rounded-full bg-[#E84D1C] hover:bg-[#F05523] active:scale-95 text-white font-bold text-sm sm:text-base md:text-sm tracking-wider uppercase transition-all duration-300 shadow-[0_0_30px_rgba(232,77,28,0.35)] hover:shadow-[0_0_40px_rgba(240,85,35,0.55)] cursor-pointer"
@@ -188,6 +187,7 @@ export default function Hero() {
                 <ArrowRight className="w-4 h-4 sm:w-4.5 sm:h-4.5 md:w-4 md:h-4 text-[#E84D1C]" strokeWidth={2.5} />
               </span>
             </a>
+            </Magnetic>
           </div>
         </motion.div>
 
@@ -212,6 +212,9 @@ export default function Hero() {
             draggable={false}
           />
 
+          {/* Founder sticker: top right, clear of the face on every width and of the name below */}
+          <FounderSticker />
+
           {/* ----------------------------------------------------
               MOBILE CARD OVERLAY (Image 3)
           ---------------------------------------------------- */}
@@ -234,7 +237,6 @@ export default function Hero() {
               DESKTOP CARD OVERLAY (Exact match to reference)
           ---------------------------------------------------- */}
           <div className="hidden md:block absolute inset-x-0 bottom-[2cqw] z-20 px-[2cqw] select-none pointer-events-none">
-            {/* Shrink-wrapped to the name so the role's right edge lines up with the final "l" */}
             <div className="w-fit">
               {/* Single-line Outlined Name spanning the full card width */}
               <h2
@@ -244,20 +246,42 @@ export default function Hero() {
               >
                 <WaveLetters text="Tomi Campbell" />
               </h2>
-
-              {/* Bottom-Right: Role Description, right edge aligned with the final "l" */}
-              <p
-                ref={roleRef}
-                aria-label="Senior Product Designer"
-                className="-mt-[0.6cqw] text-right text-[#1A1A1A] font-sans font-medium text-[1.15cqw] tracking-normal whitespace-nowrap"
-              >
-                <WaveLetters text="Senior Product Designer" />
-              </p>
             </div>
           </div>
         </motion.div>
 
       </div>
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------
+   "Founder at Veyla" sticker. A round, slightly tilted badge in Veyla's
+   plum and blush, with a dashed inner ring. Links to the case study.
+------------------------------------------------------------------- */
+function FounderSticker() {
+  return (
+    <Link
+      href="/projects/veyla"
+      aria-label="Founder at Veyla: see the case study"
+      className="group absolute z-30 top-4 right-4 sm:top-6 sm:right-6 md:top-[3cqw] md:right-[3cqw] block"
+    >
+      <motion.span
+        initial={{ scale: 0.4, rotate: -40, opacity: 0 }}
+        animate={{ scale: 1, rotate: -10, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 220, damping: 14, delay: 1.1 }}
+        className="relative flex flex-col items-center justify-center text-center rounded-full bg-[#42162b] text-[#fffcf8] w-[92px] h-[92px] sm:w-[108px] sm:h-[108px] md:w-[clamp(104px,10cqw,150px)] md:h-[clamp(104px,10cqw,150px)] shadow-[0_10px_30px_rgba(66,22,43,0.45)] transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105"
+      >
+        <span aria-hidden="true" className="absolute inset-[6px] rounded-full border border-dashed border-[#f3e1df]/50" />
+        <svg aria-hidden="true" viewBox="0 0 300 290" className="w-[22%] mb-[6%]">
+          <path fill="#fffcf8" d="M9 0L150 0C140 69 94 127 0 190L0 9A9 9 0 0 1 9 0Z" />
+          <path fill="#c5787e" d="M150 0C133 83 83 151 0 190L0 275.44A9 9 0 0 0 13.44 283.27C86.04 242.12 134.91 134.84 150 0Z" />
+          <path fill="#fffcf8" d="M291 0L150 0C160 69 206 127 300 190L300 9A9 9 0 0 0 291 0Z" />
+          <path fill="#c5787e" d="M150 0C167 83 217 151 300 190L300 275.44A9 9 0 0 1 286.56 283.27C213.96 242.12 165.09 134.84 150 0Z" />
+        </svg>
+        <span className="text-[9px] sm:text-[10px] md:text-[clamp(9px,0.8cqw,12px)] uppercase tracking-[0.18em] text-[#f3e1df]/80 leading-none">Founder at</span>
+        <span className="font-serif text-[20px] sm:text-[23px] md:text-[clamp(22px,2.1cqw,32px)] leading-tight">Veyla</span>
+      </motion.span>
+    </Link>
   );
 }

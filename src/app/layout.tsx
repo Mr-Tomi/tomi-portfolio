@@ -21,6 +21,9 @@ export const metadata: Metadata = {
 
 import Link from "next/link";
 import Header from "@/components/Header";
+import Providers from "@/components/Providers";
+import { Magnetic } from "@/components/motion/Pointer";
+import { WordsRise } from "@/components/motion/Reveal";
 
 export default function RootLayout({
   children,
@@ -30,6 +33,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.variable} ${playfair.variable} ${notoSerifDisplay.variable} font-sans antialiased bg-black text-white`}>
+        <Providers>
         {/* Navigation Header */}
         <Header />
 
@@ -38,15 +42,18 @@ export default function RootLayout({
         {/* Footer */}
         <footer id="contact" className="bg-black border-t border-white/10 py-24 px-6 md:px-12 lg:px-24">
           <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
-            <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-8 max-w-2xl leading-tight">
-              Let's solve real world problems with design together.
-            </h2>
+            <WordsRise
+              text="Let's solve real world problems with design together."
+              className="text-4xl md:text-6xl font-bold tracking-tighter mb-8 max-w-2xl leading-tight"
+            />
+            <Magnetic strength={0.15} className="mb-16">
             <a 
               href="mailto:campbelltomike@gmail.com" 
-              className="text-2xl md:text-3xl text-white/80 hover:text-[#FF6B00] border-b border-white/30 hover:border-[#FF6B00] transition-all pb-1 mb-16"
+              className="text-2xl md:text-3xl text-white/80 hover:text-[#FF6B00] border-b border-white/30 hover:border-[#FF6B00] transition-all pb-1"
             >
               campbelltomike@gmail.com
             </a>
+            </Magnetic>
             
             <div className="w-full flex flex-col md:flex-row justify-between items-center text-white/50 text-sm border-t border-white/10 pt-12">
               <p>Copyright © Tomike Campbell, 2026</p>
@@ -63,6 +70,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        </Providers>
       </body>
     </html>
   );

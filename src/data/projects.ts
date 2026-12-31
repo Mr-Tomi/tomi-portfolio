@@ -10,7 +10,8 @@ export interface Project {
   descriptions: string[];
   projectType: string;
   role: string;
-  group?: "shipped" | "did-not-ship";
+  group?: "shipped" | "did-not-ship" | "personal";
+  tagline?: string;
 }
 
 export const projects: Project[] = [
@@ -223,6 +224,34 @@ export const projects: Project[] = [
 
 
 
+  {
+    id: "veyla",
+    slug: "veyla",
+    title: "Veyla",
+    tagline: "Answers first. Faces later.",
+    category: "PERSONAL PROJECT · DATING · MOBILE + WEB",
+    coverImage: "/images/veyla/cover.webp",
+    heroImage: "/images/veyla/site-desktop.webp",
+    overview: "Veyla is a dating app for people who want marriage or something long-term. You answer questions and play short games with a match before you ever see their face. I'm the founder and the only designer, and I direct the build with Claude Code.",
+    descriptions: [],
+    projectType: "Personal project · iOS, Android, web",
+    role: "Founder, product designer",
+    group: "personal",
+  },
+  {
+    id: "caris",
+    slug: "caris",
+    title: "CARIS",
+    tagline: "A maintenance record for every car.",
+    category: "PERSONAL PROJECT · AUTOMOTIVE · MOBILE",
+    coverImage: "/images/caris/cover.webp",
+    heroImage: "/images/caris/cover.webp",
+    overview: "A Nigerian car owner can’t prove what’s been done to their car, so every buyer assumes the worst and prices for it. CARIS lets the mechanic log each job against the car. I researched it, designed it and prototyped it with Claude Code, then paused it.",
+    descriptions: [],
+    projectType: "Personal project · Mobile",
+    role: "Founder, product designer",
+    group: "personal",
+  },
   {
     id: "swift-rota",
     slug: "swift-rota",

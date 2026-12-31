@@ -98,3 +98,22 @@ body {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Scroll motion helpers (rings, dot texture, Veyla phone)
+------------------------------------------------------------------- */
+.ring-turn { animation: ring-turn linear infinite; }
+.ring-turn-rev { animation: ring-turn linear infinite reverse; }
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+
+.dot-texture {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-turn,
+  .ring-turn-rev { animation: none; }
+}
