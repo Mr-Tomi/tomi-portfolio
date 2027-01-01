@@ -129,7 +129,7 @@ export default function Hero() {
               </span>
               <span className="block whitespace-nowrap mt-1 sm:mt-1.5 font-semibold text-white">
                 Better outcomes{" "}
-                <span className="font-normal text-white/50">for business.</span>
+                <span className="font-normal text-white/50">for businesses.</span>
               </span>
             </h1>
           </motion.div>
