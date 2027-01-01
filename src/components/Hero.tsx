@@ -122,7 +122,7 @@ export default function Hero() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="w-full min-[1440px]:w-auto shrink-0 max-[1439px]:[container-type:inline-size]"
           >
-            <h1 className="font-serif text-[min(7.8cqw,4.75rem)] min-[1440px]:text-[4.75rem] leading-[1.12] sm:leading-[1.15] tracking-tight">
+            <h1 className="font-serif text-[min(7.2cqw,4.4rem)] min-[1440px]:text-[4.4rem] leading-[1.12] sm:leading-[1.15] tracking-tight">
               <span className="block whitespace-nowrap font-semibold text-white">
                 Better experiences{" "}
                 <span className="font-normal text-white/50">for people.</span>
